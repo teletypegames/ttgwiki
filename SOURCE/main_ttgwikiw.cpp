@@ -7,8 +7,8 @@
 #include <stdlib.h>
 
 #include "app/ttgwiki.h"
-#include "lib/platform/dos/dos_file_system.h"
 #include "lib/platform/stdio_text_output.h"
+#include "lib/platform/watcom/dos_file_system.h"
 #include "lib/platform/win32/console_keyboard.h"
 #include "lib/platform/win32/console_screen.h"
 #include "lib/platform/win32/win32_clock.h"

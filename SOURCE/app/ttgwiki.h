@@ -1,5 +1,5 @@
 /*
-   TTGWIKI without its platform: main_dos.cpp and main_win32.cpp give it the machine,
+   TTGWIKI without its platform: main_ttgwiki.cpp and main_ttgwikiw.cpp give it the machine,
    this puts the layers together and runs the browser or a command.
 */
 

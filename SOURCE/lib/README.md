@@ -22,8 +22,9 @@ tools/host_test.sh test/build/unit core/*.cpp net/*.cpp ui/*.cpp platform/file_s
 |---|---|
 | `core` | No I/O at all: strings and 8.3 names (`str`), INI files (`ini`), UTF-8 and code page 437 (`text`), code pages 437 and 852 with one byte a character (`code_page`), CRC-32, `Error`, `NameList`, `Progress`, shell sort. |
 | `platform` | The interfaces of the machine: `Screen`, `Keyboard`, `Mouse`, `Clock`, `Idle`, `FileSystem`, `Network`, `Speaker`, `TextOutput`, and helpers on them (`readFile`, `makeFolders`, `removeTree`). |
-| `platform/dos` | Their DOS implementations (video memory, BIOS, INT 33h, the Open Watcom C library; `DosFileSystem` also serves the Win32 builds). |
+| `platform/dos` | Their DOS implementations (video memory, BIOS, INT 33h). |
 | `platform/win32` | Their Win32 console implementations. |
+| `platform/watcom` | The implementations on the Open Watcom C library, for the DOS and the Win32 builds alike (`DosFileSystem`). |
 | `net` | The FTP client on `Network`, and the byte sinks of the downloads. |
 | `ui` | Drawing on a `Screen` (`Canvas`), the BIOS key codes (`keys.h`), `ListCursor`. |
 | `testing` | The hooks of the test builds: `ScriptedKeyboard` (keys from a text), `dumpScreen` (SCREEN.BIN). `testing/host`: test doubles and a small test framework for the unit tests on the host. |
@@ -46,7 +47,7 @@ platform/        the program's own machine interfaces; platform/dos, platform/wi
 lib/             this library
 ```
 
-`tools/check_layers.py` checks it on every build in CI: which folder may include which (a `folder/*.h` rule means only the interfaces right in that folder, not the implementations below it), that the DOS and Windows headers (`dos.h`, `io.h`, `windows.h`, ...) are only in the platform implementations and `main_*.cpp`, that there is no `goto`, and no `exit()` outside `main_*.cpp`.
+`tools/check_layers.py` checks it (run it by hand; the pipeline does not): which folder may include which (a `folder/*.h` rule means only the interfaces right in that folder, not the implementations below it), that the DOS and Windows headers (`dos.h`, `io.h`, `windows.h`, ...) are only in the platform implementations and `main_*.cpp`, that there is no `goto`, and no `exit()` outside `main_*.cpp`.
 
 Everything above the platform compiles on the host too, so it is unit tested there (`tools/host_test.sh`, each program's `SOURCE/test/unit/run.sh`), on the test doubles of `testing/host`.
 

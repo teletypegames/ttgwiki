@@ -1,15 +1,18 @@
 #!/bin/sh
 # End-to-end test of the Win32 build (TTGWIKIW.EXE) under Wine: the exporter writes a
-# small export from a fake wiki (server/test/fixture.py), the test FTP server
+# small export from a fake wiki (fixture.py of the exporter, infra/ftp-server/exporter/test), the test FTP server
 # (SOURCE/test/ftpserver.py) shares it on the host as WIKI, and TTGWIKIW prints pages, downloads them all, follows a
 # new export and reads offline, from the command line.
 #
 #   PYTHON   python with pyftpdlib (default: python3)
+#   EXPORTER the exporter of infra/ftp-server (default: ../../../../infra/ftp-server/exporter, the workspace layout)
 #   WINE     wine binary (default: wine)
 set -e
 cd "$(dirname "$0")"
 
 PYTHON=${PYTHON:-python3}
+EXPORTER=${EXPORTER:-$(pwd)/../../../../infra/ftp-server/exporter}
+[ -f "$EXPORTER/test/fixture.py" ] || { echo "no exporter at $EXPORTER (set EXPORTER)" >&2; exit 1; }
 WINE=${WINE:-wine}
 PORT=${PORT:-2132}
 export WINEDEBUG=-all WINEPREFIX="${WINEPREFIX:-/tmp/ttgwiki-wine}"
@@ -31,7 +34,7 @@ trap 'stop_server; rm -rf "$WORK"' EXIT
 
 mkdir -p "$WORK/ftp/WIKI"
 ln -s ftp/WIKI "$WORK/export"
-"$PYTHON" ../../server/test/fixture.py "$WORK/export" 1 > /dev/null
+"$PYTHON" "$EXPORTER/test/fixture.py" "$WORK/export" 1 > /dev/null
 mkdir -p "$WORK/bin"
 cp ../../TTGWIKIW.EXE "$WORK/bin/"
 printf 'SERVER=127.0.0.1\r\nPORT=%s\r\nLANG=EN\r\nCODEPAGE=437\r\n' "$PORT" > "$WORK/bin/TTGWIKI.CFG"
@@ -74,7 +77,7 @@ check '^EN: 1 pages have every word$' "FIND finds the page with every word"
 check '^/dos/gmenu +GMENU$' "FIND lists the route and the title"
 
 echo "--- a new export, Hungarian in code page 852"
-"$PYTHON" ../../server/test/fixture.py "$WORK/export" 2 > /dev/null
+"$PYTHON" "$EXPORTER/test/fixture.py" "$WORK/export" 2 > /dev/null
 printf 'SERVER=127.0.0.1\r\nPORT=%s\r\nLANG=EN\r\nCODEPAGE=852\r\n' "$PORT" > "$WORK/bin/TTGWIKI.CFG"
 CODEPAGE=cp852 run_w32 "SHOW /dos" "SHOW / HU"
 cat "$WORK/out.txt"

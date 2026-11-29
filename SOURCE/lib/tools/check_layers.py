@@ -18,6 +18,7 @@ RULES = [
     ("lib/core/", ["lib/core/"]),
     ("lib/platform/dos/", ["lib/platform/", "lib/core/"]),
     ("lib/platform/win32/", ["lib/platform/", "lib/core/"]),
+    ("lib/platform/watcom/", ["lib/platform/", "lib/core/"]),
     ("lib/platform/", ["lib/platform/*.h", "lib/core/"]),
     ("lib/net/", ["lib/net/", "lib/core/", "lib/platform/*.h"]),
     ("lib/ui/", ["lib/ui/", "lib/core/", "lib/platform/*.h"]),
@@ -38,7 +39,7 @@ RULES = [
 ]
 PLATFORM_HEADERS = {"dos.h", "i86.h", "io.h", "direct.h", "bios.h", "conio.h", "fcntl.h", "sys/stat.h",
                     "windows.h", "winsock.h"}
-PLATFORM_DIRS = ("lib/platform/dos/", "lib/platform/win32/", "platform/dos/", "platform/win32/", "main_")
+PLATFORM_DIRS = ("lib/platform/dos/", "lib/platform/win32/", "lib/platform/watcom/", "platform/dos/", "platform/win32/", "main_")
 SKIP = ("MTCP/", "test/", "build/", "lib/test/")
 
 

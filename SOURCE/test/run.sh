@@ -1,12 +1,13 @@
 #!/bin/sh
 # End-to-end test: the exporter writes a small export from a fake wiki
-# (server/test/fixture.py), the test FTP server
+# (fixture.py of the exporter, infra/ftp-server/exporter/test), the test FTP server
 # (SOURCE/test/ftpserver.py) shares it on the host as WIKI, and
 # TTGWIKI runs in a headless DOSBox Staging (NE2000 + mTCP): it prints pages, downloads
 # them all, follows a new export, searches the text, reads offline, and browses with
 # scripted keys, also on a 50-row screen.
 #
 #   PYTHON   python with pyftpdlib (default: python3)
+#   EXPORTER the exporter of infra/ftp-server (default: ../../../../infra/ftp-server/exporter, the workspace layout)
 #   DOSBOX   DOSBox Staging binary (default: the macOS app)
 #   MTCP     folder with NE2000.COM and DHCP.EXE (default: net)
 set -e
@@ -14,6 +15,8 @@ cd "$(dirname "$0")"
 HERE=$(pwd)
 
 PYTHON=${PYTHON:-python3}
+EXPORTER=${EXPORTER:-$(pwd)/../../../../infra/ftp-server/exporter}
+[ -f "$EXPORTER/test/fixture.py" ] || { echo "no exporter at $EXPORTER (set EXPORTER)" >&2; exit 1; }
 ../build.sh test > /dev/null
 DOSBOX=${DOSBOX:-"/Applications/DOSBox Staging.app/Contents/MacOS/dosbox"}
 MTCP=${MTCP:-$HERE/net}
@@ -26,7 +29,7 @@ trap 'stop_server; rm -rf "$WORK"' EXIT
 # The export is in WIKI, as on the live server; TTGWIKI.CFG has no PATH, so the default.
 mkdir -p "$WORK/ftp/WIKI"
 ln -s ftp/WIKI "$WORK/export"
-"$PYTHON" ../../server/test/fixture.py "$WORK/export" 1 > /dev/null
+"$PYTHON" "$EXPORTER/test/fixture.py" "$WORK/export" 1 > /dev/null
 mkdir -p "$WORK/c/TTGWIKI" "$WORK/c/MTCP"
 cp ../../TTGWIKI.EXE "$WORK/c/TTGWIKI/"
 cp ../build/TTGWIKI.EXE "$WORK/c/TTGWIKI/TTGWIKIT.EXE"
@@ -112,7 +115,7 @@ check '^Error: Give words of 3 letters or more$' "FIND of a short word fails"
 [ -f "$WORK/c/TTGWIKI/CACHE/EN/WORDS_G.TXT" ] && ok "the word file is kept" || fail "the word file is kept"
 
 echo "--- a new export"
-"$PYTHON" ../../server/test/fixture.py "$WORK/export" 2 > /dev/null
+"$PYTHON" "$EXPORTER/test/fixture.py" "$WORK/export" 2 > /dev/null
 run_dos "SHOW /dos" "SHOW /dos/gmenu"
 cat "$WORK/out.txt"
 check '^DOS page version 2\.$' "the changed page comes from the new export"
