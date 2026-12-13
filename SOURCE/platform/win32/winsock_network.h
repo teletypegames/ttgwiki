@@ -8,7 +8,7 @@
 #include <windows.h>
 #include <winsock.h>
 
-#include "../../lib/platform/network.h"
+#include "../../lib/doslib/platform/network.h"
 
 class WinsockNetwork : public Network {
 public:

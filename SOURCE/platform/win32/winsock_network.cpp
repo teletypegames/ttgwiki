@@ -1,7 +1,7 @@
 #include <string.h>
 
 #include "winsock_network.h"
-#include "../../lib/platform/win32/console_break.h"
+#include "../../lib/doslib/platform/win32/console_break.h"
 
 WinsockNetwork::WinsockNetwork() : started_( false ) {
   for ( int i = 0; i < MaxHandles; i++ ) used_[i] = false;

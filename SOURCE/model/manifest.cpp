@@ -2,7 +2,7 @@
 #include <string.h>
 
 #include "manifest.h"
-#include "../lib/core/str.h"
+#include "../lib/doslib/core/str.h"
 
 Manifest::Manifest( const char *text ) : text_( text ) {}
 

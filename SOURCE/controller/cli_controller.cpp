@@ -1,8 +1,8 @@
 #include <stdio.h>
 
 #include "cli_controller.h"
-#include "../lib/core/error.h"
-#include "../lib/core/str.h"
+#include "../lib/doslib/core/error.h"
+#include "../lib/doslib/core/str.h"
 #include "../model/config.h"
 #include "../model/page_index.h"
 #include "../model/word_query.h"

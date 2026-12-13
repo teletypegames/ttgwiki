@@ -2,7 +2,7 @@
 
 #include "search_service.h"
 #include "sync_service.h"
-#include "../lib/core/progress.h"
+#include "../lib/doslib/core/progress.h"
 #include "../model/word_query.h"
 #include "../repository/line_file.h"
 

@@ -8,8 +8,8 @@
 #ifndef TTGWIKI_VIEW_WIKI_VIEW_H
 #define TTGWIKI_VIEW_WIKI_VIEW_H
 
-#include "../lib/core/progress.h"
-#include "../lib/platform/screen.h"
+#include "../lib/doslib/core/progress.h"
+#include "../lib/doslib/platform/screen.h"
 
 class Canvas;
 class Error;

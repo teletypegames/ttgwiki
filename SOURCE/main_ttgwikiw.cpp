@@ -7,14 +7,14 @@
 #include <stdlib.h>
 
 #include "app/ttgwiki.h"
-#include "lib/platform/stdio_text_output.h"
-#include "lib/platform/watcom/dos_file_system.h"
-#include "lib/platform/win32/console_keyboard.h"
-#include "lib/platform/win32/console_screen.h"
-#include "lib/platform/win32/win32_clock.h"
-#include "lib/testing/scripted_keyboard.h"
-#include "lib/testing/screen_dump.h"
-#include "lib/ui/keys.h"
+#include "lib/doslib/platform/stdio_text_output.h"
+#include "lib/doslib/platform/watcom/dos_file_system.h"
+#include "lib/doslib/platform/win32/console_keyboard.h"
+#include "lib/doslib/platform/win32/console_screen.h"
+#include "lib/doslib/platform/win32/win32_clock.h"
+#include "lib/doslib/testing/scripted_keyboard.h"
+#include "lib/doslib/testing/screen_dump.h"
+#include "lib/doslib/ui/keys.h"
 #include "platform/exe_dir.h"
 #include "platform/win32/winsock_network.h"
 

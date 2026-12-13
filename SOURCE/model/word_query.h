@@ -16,7 +16,7 @@
 #ifndef TTGWIKI_MODEL_WORD_QUERY_H
 #define TTGWIKI_MODEL_WORD_QUERY_H
 
-#include "../lib/core/code_page.h"
+#include "../lib/doslib/core/code_page.h"
 
 class WordQuery {
 public:

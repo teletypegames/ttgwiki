@@ -3,9 +3,9 @@
 
 #include "fs_page_source.h"
 #include "../page_store.h"
-#include "../../lib/core/error.h"
-#include "../../lib/core/str.h"
-#include "../../lib/platform/file_system.h"
+#include "../../lib/doslib/core/error.h"
+#include "../../lib/doslib/core/str.h"
+#include "../../lib/doslib/platform/file_system.h"
 #include "../../model/wiki_info.h"
 
 FsPageSource::FsPageSource( FileSystem &fs, PageStore &store, Error &error, long *offsets, unsigned char *linkBits,

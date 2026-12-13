@@ -2,12 +2,12 @@
 #include <string.h>
 
 #include "fakes.h"
-#include "../../lib/core/crc32.h"
-#include "../../lib/core/error.h"
-#include "../../lib/core/str.h"
-#include "../../lib/net/byte_sink.h"
-#include "../../lib/platform/screen.h"
-#include "../../lib/ui/keys.h"
+#include "../../lib/doslib/core/crc32.h"
+#include "../../lib/doslib/core/error.h"
+#include "../../lib/doslib/core/str.h"
+#include "../../lib/doslib/net/byte_sink.h"
+#include "../../lib/doslib/platform/screen.h"
+#include "../../lib/doslib/ui/keys.h"
 
 FakeRemote::FakeRemote() : connects( 0 ), downloads( 0 ), online( true ), connected( false ), count_( 0 ) {}
 

@@ -1,9 +1,9 @@
 #include <string.h>
 
-#include "../../lib/core/error.h"
-#include "../../lib/net/file_sink.h"
-#include "../../lib/testing/host/fake_file_system.h"
-#include "../../lib/testing/host/minitest.h"
+#include "../../lib/doslib/core/error.h"
+#include "../../lib/doslib/net/file_sink.h"
+#include "../../lib/doslib/testing/host/fake_file_system.h"
+#include "../../lib/doslib/testing/host/minitest.h"
 #include "../../repository/fs/fs_line_file.h"
 #include "../../repository/fs/fs_page_source.h"
 #include "../../repository/fs/fs_page_store.h"

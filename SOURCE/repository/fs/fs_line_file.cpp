@@ -1,7 +1,7 @@
 #include "fs_line_file.h"
 #include "../page_store.h"
-#include "../../lib/core/error.h"
-#include "../../lib/platform/file_system.h"
+#include "../../lib/doslib/core/error.h"
+#include "../../lib/doslib/platform/file_system.h"
 
 FsLineFile::FsLineFile( FileSystem &fs, PageStore &store, Error &error )
   : fs_( fs ), store_( store ), error_( error ), handle_( -1 ), length_( 0 ), pos_( 0 ) {}

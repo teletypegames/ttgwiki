@@ -2,7 +2,7 @@
 #define TTGWIKI_REPOSITORY_FS_FS_PAGE_STORE_H
 
 #include "../page_store.h"
-#include "../../lib/net/file_sink.h"
+#include "../../lib/doslib/net/file_sink.h"
 
 class Error;
 class FileSystem;

@@ -106,11 +106,11 @@ SOURCE/build.sh
 | Code | 16-bit, 8086, large model | 32-bit, 386, Windows 95 and later |
 | Entry | `SOURCE/main_ttgwiki.cpp` | `SOURCE/main_ttgwikiw.cpp` |
 | Network | mTCP (`SOURCE/MTCP`) over a packet driver: `platform/dos/mtcp_network` | Winsock 1.1: `platform/win32/winsock_network` |
-| Screen, keys | video memory, BIOS (`lib/platform/dos`) | a console screen buffer of its own (`lib/platform/win32`) |
+| Screen, keys | video memory, BIOS (`lib/doslib/platform/dos`) | a console screen buffer of its own (`lib/doslib/platform/win32`) |
 
 ## Structure
 
-The code is in layers; each one uses only the ones below it, and only through their interfaces (`SOURCE/lib/tools/check_layers.py` checks the includes):
+The code is in layers; each one uses only the ones below it, and only through their interfaces (`SOURCE/lib/doslib/tools/check_layers.py` checks the includes):
 
 | Folder | Layer |
 |---|---|
@@ -121,9 +121,9 @@ The code is in layers; each one uses only the ones below it, and only through th
 | `SOURCE/view` | The screens and the command line output. |
 | `SOURCE/platform` | `exeDir` and the network adapters (mTCP, Winsock). |
 | `SOURCE/app` | `runTtgwiki`: puts the layers together for a machine. |
-| `SOURCE/lib` | [DOSLIB](https://git.teletypegames.org/dos/doslib) as a git subtree, shared with WEDOS, GMENU and BMAGIC: strings, INI, CRC-32, the code pages, the FTP client, the screen and the keyboard, the file system, the test helpers. |
+| `SOURCE/lib/doslib` | [DOSLIB](https://git.teletypegames.org/libs/doslib) as a git subtree, shared with WEDOS, GMENU and BMAGIC: strings, INI, CRC-32, the code pages, the FTP client, the screen and the keyboard, the file system, the test helpers. |
 
-The rules of the code (C++98 for Open Watcom, interfaces, names, format) are in `SOURCE/lib/README.md`.
+The rules of the code (C++98 for Open Watcom, interfaces, names, format) are in `SOURCE/lib/doslib/README.md`.
 
 ## Tests
 

@@ -1,8 +1,8 @@
 #include <string.h>
 
 #include "cli_view.h"
-#include "../lib/core/error.h"
-#include "../lib/platform/text_output.h"
+#include "../lib/doslib/core/error.h"
+#include "../lib/doslib/platform/text_output.h"
 #include "../model/page_line.h"
 
 CliView::CliView( TextOutput &out ) : out_( out ) {}

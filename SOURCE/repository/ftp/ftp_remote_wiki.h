@@ -2,7 +2,7 @@
 #define TTGWIKI_REPOSITORY_FTP_FTP_REMOTE_WIKI_H
 
 #include "../remote_wiki.h"
-#include "../../lib/net/ftp_client.h"
+#include "../../lib/doslib/net/ftp_client.h"
 
 class Clock;
 class Error;

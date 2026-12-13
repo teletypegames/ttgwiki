@@ -6,8 +6,8 @@
 #ifndef TTGWIKI_PLATFORM_MTCP_NETWORK_H
 #define TTGWIKI_PLATFORM_MTCP_NETWORK_H
 
-#include "../../lib/platform/clock.h"
-#include "../../lib/platform/network.h"
+#include "../../lib/doslib/platform/clock.h"
+#include "../../lib/doslib/platform/network.h"
 
 class MtcpNetwork : public Network {
 public:

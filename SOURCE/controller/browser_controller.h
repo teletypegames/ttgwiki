@@ -11,7 +11,7 @@
 #ifndef TTGWIKI_CONTROLLER_BROWSER_CONTROLLER_H
 #define TTGWIKI_CONTROLLER_BROWSER_CONTROLLER_H
 
-#include "../lib/ui/list_cursor.h"
+#include "../lib/doslib/ui/list_cursor.h"
 #include "../model/history.h"
 #include "../model/page_index.h"
 #include "../view/wiki_view.h"

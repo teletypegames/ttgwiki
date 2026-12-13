@@ -2,7 +2,7 @@
 #include <string.h>
 
 #include "page_index.h"
-#include "../lib/core/str.h"
+#include "../lib/doslib/core/str.h"
 
 PageIndex::PageIndex( char *text ) : text_( text ), count_( 0 ) {
   text_[0] = 0;

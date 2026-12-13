@@ -1,9 +1,9 @@
 #include <string.h>
 
 #include "fakes.h"
-#include "../../lib/core/error.h"
-#include "../../lib/testing/host/fake_file_system.h"
-#include "../../lib/testing/host/minitest.h"
+#include "../../lib/doslib/core/error.h"
+#include "../../lib/doslib/testing/host/fake_file_system.h"
+#include "../../lib/doslib/testing/host/minitest.h"
 #include "../../model/config.h"
 #include "../../model/manifest.h"
 #include "../../model/page_index.h"

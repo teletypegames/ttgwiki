@@ -2,10 +2,10 @@
 #include <string.h>
 
 #include "sync_service.h"
-#include "../lib/core/error.h"
-#include "../lib/core/progress.h"
-#include "../lib/core/str.h"
-#include "../lib/net/file_sink.h"
+#include "../lib/doslib/core/error.h"
+#include "../lib/doslib/core/progress.h"
+#include "../lib/doslib/core/str.h"
+#include "../lib/doslib/net/file_sink.h"
 #include "../model/config.h"
 #include "../model/manifest.h"
 #include "../model/page_index.h"

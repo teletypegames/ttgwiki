@@ -4,7 +4,8 @@
 # ./build.sh test builds the test versions (scripted keys, see test/run.sh) into build/.
 set -e
 cd "$(dirname "$0")"
-. lib/tools/watcom.sh
+. lib/doslib/doslib.sh
+. "$DOSLIB_WATCOM_SH"
 
 OBJ=build
 OUT=../TTGWIKI.EXE
@@ -18,12 +19,12 @@ fi
 rm -rf "$OBJ"
 mkdir -p "$OBJ"
 
-COMMON="lib/core/*.cpp lib/net/*.cpp lib/ui/*.cpp lib/testing/*.cpp
-        lib/platform/file_system.cpp lib/platform/file_tree.cpp lib/platform/text_output.cpp lib/platform/stdio_text_output.cpp
-        lib/platform/watcom/dos_file_system.cpp
+COMMON="$DOSLIB/core/*.cpp $DOSLIB/net/*.cpp $DOSLIB/ui/*.cpp $DOSLIB/testing/*.cpp
+        $DOSLIB/platform/file_system.cpp $DOSLIB/platform/file_tree.cpp $DOSLIB/platform/text_output.cpp $DOSLIB/platform/stdio_text_output.cpp
+        $DOSLIB/platform/watcom/dos_file_system.cpp
         model/*.cpp repository/*/*.cpp service/*.cpp controller/*.cpp view/*.cpp app/*.cpp"
-DOS="lib/platform/dos/dos_screen.cpp lib/platform/dos/bios_keyboard.cpp platform/dos/exe_dir.cpp"
-WIN32="lib/platform/win32/*.cpp platform/win32/*.cpp"
+DOS="$DOSLIB/platform/dos/dos_screen.cpp $DOSLIB/platform/dos/bios_keyboard.cpp platform/dos/exe_dir.cpp"
+WIN32="$DOSLIB/platform/win32/*.cpp platform/win32/*.cpp"
 COMMON=$(echo $COMMON)
 DOS=$(echo $DOS)
 WIN32=$(echo $WIN32)

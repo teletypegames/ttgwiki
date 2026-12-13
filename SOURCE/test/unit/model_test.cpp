@@ -1,6 +1,6 @@
 #include <string.h>
 
-#include "../../lib/testing/host/minitest.h"
+#include "../../lib/doslib/testing/host/minitest.h"
 #include "../../model/config.h"
 #include "../../model/date.h"
 #include "../../model/history.h"

@@ -3,8 +3,8 @@
 #include <string.h>
 
 #include "wiki_info.h"
-#include "../lib/core/ini.h"
-#include "../lib/core/str.h"
+#include "../lib/doslib/core/ini.h"
+#include "../lib/doslib/core/str.h"
 
 WikiInfo::WikiInfo() : format( 0 ), generation( 0 ), languageCount( 0 ) {}
 

@@ -2,8 +2,8 @@
 #include <string.h>
 
 #include "config.h"
-#include "../lib/core/ini.h"
-#include "../lib/core/str.h"
+#include "../lib/doslib/core/ini.h"
+#include "../lib/doslib/core/str.h"
 
 Config::Config() : port( 21 ), codePage( CodePage437 ), rows( 0 ) {
   strcpy( server, "ftp.teletypegames.org" );

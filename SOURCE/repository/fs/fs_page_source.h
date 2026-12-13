@@ -2,7 +2,7 @@
 #define TTGWIKI_REPOSITORY_FS_FS_PAGE_SOURCE_H
 
 #include "../page_source.h"
-#include "../../lib/core/code_page.h"
+#include "../../lib/doslib/core/code_page.h"
 
 class Error;
 class FileSystem;

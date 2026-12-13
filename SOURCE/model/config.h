@@ -6,7 +6,7 @@
 #ifndef TTGWIKI_MODEL_CONFIG_H
 #define TTGWIKI_MODEL_CONFIG_H
 
-#include "../lib/core/code_page.h"
+#include "../lib/doslib/core/code_page.h"
 
 static const char ConfigFile[] = "TTGWIKI.CFG";
 

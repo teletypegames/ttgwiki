@@ -6,8 +6,8 @@
 #ifndef TTGWIKI_TEST_FAKES_H
 #define TTGWIKI_TEST_FAKES_H
 
-#include "../../lib/core/progress.h"
-#include "../../lib/testing/scripted_keyboard.h"
+#include "../../lib/doslib/core/progress.h"
+#include "../../lib/doslib/testing/scripted_keyboard.h"
 #include "../../repository/remote_wiki.h"
 
 /* The export as path -> content ("WIKI.INI", "EN/P0000001.TXT"). */

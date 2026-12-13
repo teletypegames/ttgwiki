@@ -6,7 +6,7 @@
 #ifndef TTGWIKI_VIEW_CLI_VIEW_H
 #define TTGWIKI_VIEW_CLI_VIEW_H
 
-#include "../lib/core/progress.h"
+#include "../lib/doslib/core/progress.h"
 
 class Error;
 class TextOutput;
