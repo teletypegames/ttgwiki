@@ -1,4 +1,4 @@
-# The code style of the dos/ programs (clang-format 18; tools/format.sh).
+# The code style of this program (clang-format 18), a copy of the one of DOSLIB.
 BasedOnStyle: LLVM
 IndentWidth: 2
 ColumnLimit: 120
