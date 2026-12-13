@@ -1,0 +1,22 @@
+# DOSLIB is a common lib, not catalog software: no WarpEngine marker, nothing is published.
+# Every push: the core/ttg separation, the code style, the host unit tests and an Open
+# Watcom build of every source for DOS and Win32. A tag (vX.Y.Z, the same as VERSION) only
+# on a green pipeline.
+when:
+  - event: [push, tag, pull_request, manual]
+
+steps:
+  - name: check
+    image: git.teletypegames.org/build/dos-builder:latest
+    commands:
+      - sh tools/check-core-ttg.sh
+      - /opt/clang-format/bin/clang-format --dry-run -Werror $(find core net platform ui testing test -name '*.cpp' -o -name '*.h' | grep -v '^test/build/' | sort)
+      - CXX=g++ tools/host_test.sh test/build/unit core/*.cpp net/*.cpp ui/*.cpp platform/file_system.cpp platform/file_tree.cpp platform/text_output.cpp testing/scripted_keyboard.cpp testing/screen_dump.cpp testing/host/*.cpp test/*.cpp
+      - sh tools/ci_watcom.sh
+
+  - name: version
+    image: alpine:3.20
+    when:
+      - event: tag
+    commands:
+      - test "v$(cat VERSION)" = "$CI_COMMIT_TAG" || { echo "tag $CI_COMMIT_TAG does not match VERSION $(cat VERSION)"; exit 1; }
